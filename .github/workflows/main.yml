@@ -3,16 +3,16 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: raetro/quartus:20.1
     steps:
       - uses: actions/checkout@v4
       - name: Compile to SVF
         run: |
-          quartus_map blink_test
-          quartus_fit blink_test
-          quartus_asm blink_test
-          quartus_cpf -c -q 1000KHz -g 3.3 -n p blink_test.pof blink_test.svf
+          docker run --rm -v "$PWD":/work -w /work raetro/quartus:20.1 bash -c "
+            quartus_map blink_test &&
+            quartus_fit blink_test &&
+            quartus_asm blink_test &&
+            quartus_cpf -c -q 1000KHz -g 3.3 -n p blink_test.pof blink_test.svf
+          "
       - uses: actions/upload-artifact@v4
         with:
           name: blink-svf
