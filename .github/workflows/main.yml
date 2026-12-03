@@ -1,0 +1,24 @@
+name: Build SVF
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Quartus Lite
+        run: |
+          wget -q https://intel.com
+          wget -q https://intel.com
+          chmod +x QuartusLiteSetup-20.1.1.720-linux.run
+          ./QuartusLiteSetup-20.1.1.720-linux.run --mode unattended --unattendedmodeui minimal --accept_eula 1 --installdir ~/intelFPGA_lite/20.1
+      - name: Compile to SVF
+        run: |
+          export PATH=$PATH:~/intelFPGA_lite/20.1/quartus/bin
+          quartus_map blink_test
+          quartus_fit blink_test
+          quartus_asm blink_test
+          quartus_cpf -c -q 1000KHz -g 3.3 -n p blink_test.pof blink_test.svf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blink-svf
+          path: blink_test.svf
