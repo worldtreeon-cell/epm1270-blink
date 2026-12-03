@@ -1,0 +1,14 @@
+set_global_assignment -name FAMILY "MAX II"
+set_global_assignment -name DEVICE EPM1270T144C5
+set_global_assignment -name TOP_LEVEL_ENTITY blink_test
+set_global_assignment -name VERILOG_FILE blink_test.v
+set_global_assignment -name DEVICE_FILTER_PACKAGE TQFP
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+
+set_location_assignment PIN_18 -to clk
+set_location_assignment PIN_61 -to reset
+
+set_location_assignment PIN_21 -to led1[0]
+set_location_assignment PIN_16 -to led1[1]
+set_location_assignment PIN_15 -to led1[2]
+set_location_assignment PIN_14 -to led1[3]
