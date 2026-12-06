@@ -7,10 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile to SVF
         run: |
-          U="https://intel.com"
-          wget -q "https://$U"
-          docker run --rm -v "$PWD":/work -w /work raetro/quartus:20.1 bash -c "
-            /opt/intelFPGA_lite/20.1/quartus/bin/quartus_sh --qinstall -i max-20.1.1.720.qdz &&
+          docker run --rm -v "$PWD":/work -w /work raetro/quartus:13.0sp1 bash -c "
             quartus_map blink_test &&
             quartus_fit blink_test &&
             quartus_asm blink_test &&
