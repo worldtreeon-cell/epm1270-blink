@@ -5,13 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile with MAX II support
+      - name: Compile to SVF
         run: |
-          wget -q https://archive.org || true
-          docker run --rm -v "$PWD":/work -w /work raetro/quartus:20.1 bash -c "
-            if [ -f max-20.1.1.720.qdz ]; then
-              /opt/intelFPGA_lite/20.1/quartus/bin/quartus_sh --qinstall -i max-20.1.1.720.qdz
-            fi
+          docker run --rm -v "$PWD":/work -w /work didiermalenfant/quartus:21.1-lite bash -c "
             quartus_map blink_test &&
             quartus_fit blink_test &&
             quartus_asm blink_test &&
