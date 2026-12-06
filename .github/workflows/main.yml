@@ -5,9 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile to SVF
-        run: |
-          docker run --rm -v "$PWD":/work -w /work didiermalenfant/quartus:21.1-lite bash -c "
+      - run: |
+          docker run --rm -v "$PWD":/work -w /work chriz2600/quartus-lite:20.1.1 bash -c "
             quartus_map blink_test &&
             quartus_fit blink_test &&
             quartus_asm blink_test &&
