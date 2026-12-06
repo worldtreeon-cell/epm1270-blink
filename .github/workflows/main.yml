@@ -5,9 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile to SVF
+      - name: Compile with official Quartus 13.0sp1
         run: |
           docker run --rm -v "$PWD":/work -w /work raetro/quartus:13.0sp1 bash -c "
+            export PATH=\$PATH:/opt/altera/13.0sp1/quartus/bin:/opt/intelFPGA_lite/13.0sp1/quartus/bin
             quartus_map blink_test &&
             quartus_fit blink_test &&
             quartus_asm blink_test &&
