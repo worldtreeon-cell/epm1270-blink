@@ -5,8 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          docker run --rm -v "$PWD":/work -w /work chriz2600/quartus-lite:20.1.1 bash -c "
+      - name: Compile to SVF
+        run: |
+          wget -q https://intel.com || wget -q https://intel.com
+          docker run --rm -v "$PWD":/work -w /work raetro/quartus:20.1 bash -c "
+            /opt/intelFPGA_lite/20.1/quartus/bin/quartus_sh --qinstall -i max-*.qdz &&
             quartus_map blink_test &&
             quartus_fit blink_test &&
             quartus_asm blink_test &&
